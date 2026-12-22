@@ -80,9 +80,10 @@ flowchart LR
 |---|---|
 | `ok` | The engine finished on this file and its output was read. It may have found nothing. |
 | `FAILED` | The engine ran but failed, usually a compile error. The compiler message is shown. |
+| `PARTIAL` | Mythril used its whole time limit. What it found is kept, but there may be more. |
 | `TIMEOUT` | The engine hit its time limit and was stopped. Nothing from it is used. |
 | `n/a` | The engine is not installed and Docker cannot run it. |
-| **incomplete** | At least one file was not analysed by every engine. Not the same as clean. |
+| **incomplete** | At least one file was not fully analysed by every engine. Not the same as clean. |
 
 <p align="center">
   <img src="docs/images/finding.png" alt="One finding confirmed by both engines" width="80%"><br>
@@ -99,6 +100,8 @@ with a 60-second Mythril budget per file:
 | Labelled vulnerabilities caught (of 207) | 113 (55%) | 91 (44%) | **132 (64%)** | 76 (37%) |
 
 2637 raw engine alerts became 1961 findings. **Findings confirmed by both engines pointed at a labelled vulnerability 69% of the time (74 of 107), against 8% (51 of 641) for single-engine findings**, which is why confirmed findings are ranked first.
+
+Mythril used its whole 60 seconds on 95 of the 143 contracts, so a longer budget may find more.
 
 Full table, method and caveats: [benchmarks/RESULTS.md](benchmarks/RESULTS.md). Reproduce it with
 `bash benchmarks/run_smartbugs.sh`.

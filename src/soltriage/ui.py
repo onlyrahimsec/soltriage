@@ -276,7 +276,7 @@ input[type=file]{width:100%;background:#050505;border:1px dashed var(--line);pad
 #msg{margin:12px 0;white-space:pre-wrap;font-size:14px}#msg.err{color:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px}
 th{color:var(--mut);font:600 11px var(--f-head);text-transform:uppercase;letter-spacing:.06em}td.m{font:12px var(--f-mono);word-break:break-all}
-.s-ok{color:var(--grn)}.s-error{color:var(--red)}.s-timeout,.s-cancelled{color:var(--yel)}.s-running{color:var(--neon)}.s-queued,.s-unavailable{color:var(--gry)}
+.s-ok{color:var(--grn)}.s-error{color:var(--red)}.s-timeout,.s-partial,.s-cancelled{color:var(--yel)}.s-running{color:var(--neon)}.s-queued,.s-unavailable{color:var(--gry)}
 #log{background:#050505;border:1px solid var(--line);font:12px/1.5 var(--f-mono);color:var(--mut);padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap;margin-top:10px}
 .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:10px}.chips div{border:1px solid var(--line);padding:10px 12px;background:#080808}
 .chips b{display:block;font:700 24px var(--f-head)}.chips span{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
@@ -346,7 +346,7 @@ $("pull").onclick=async()=>{try{const r=await api("/api/setup",{});$("pull").dis
 $("stop").onclick=async()=>{if(job)try{await api("/api/cancel",{job});msg("Stopping engines...")}catch(x){msg(x.message,true)}};
 function start(id,setup){job=id;since=0;$("log").textContent="";$("ptable").innerHTML="";$("progress").hidden=false;$("results").hidden=true;$("stop").hidden=false;
 if(timer)clearInterval(timer);timer=setInterval(()=>poll(setup),1000);poll(setup)}
-const S={ok:"ok",error:"failed",timeout:"timeout",unavailable:"n/a",skipped:"skipped",cancelled:"cancelled",queued:"queued",running:"running..."};
+const S={ok:"ok",partial:"partial",error:"failed",timeout:"timeout",unavailable:"n/a",skipped:"skipped",cancelled:"cancelled",queued:"queued",running:"running..."};
 async function poll(setup){let v;try{v=await api("/api/job?id="+job+"&since="+since)}catch(x){msg(x.message,true);clearInterval(timer);return}
 since=v.next;if(v.events.length){$("log").textContent+=v.events.join("\n")+"\n";$("log").scrollTop=1e9}
 $("elapsed").textContent=v.elapsed+"s";

@@ -11,3 +11,4 @@ reports/
 !tests/fixtures/**
 crytic-export/
 .soltriage-out/
+integration-out/

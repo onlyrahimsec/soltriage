@@ -21,7 +21,9 @@ python -m unittest discover -s tests -v
   Mythril installed:
 
 ```bash
-pip install slither-analyzer mythril "setuptools<80"
+pipx install slither-analyzer      # separate environments: their dependencies conflict
+pipx install mythril
+pipx inject --force mythril "setuptools<80"
 soltriage setup --for local --solc 0.8.39,0.8.30,0.5.17
 python tests/integration_engines.py
 ```

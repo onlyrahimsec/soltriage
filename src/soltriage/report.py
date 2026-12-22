@@ -8,8 +8,8 @@ from .brand import BRAND_CSS_VARS, FOOTER_HTML, REPO_URL, font_css, logo_img
 
 COLORS = {"red": "31", "green": "32", "yellow": "33", "blue": "34", "magenta": "35", "grey": "90", "bold": "1"}
 SEV_COLOR = {"high": "red", "medium": "yellow", "low": "blue", "info": "grey"}
-STATUS_COLOR = {"ok": "green", "error": "red", "timeout": "yellow", "unavailable": "grey", "skipped": "grey", "cancelled": "yellow"}
-STATUS_TEXT = {"ok": "ok", "error": "FAILED", "timeout": "TIMEOUT", "unavailable": "n/a", "skipped": "skipped", "cancelled": "cancelled"}
+STATUS_COLOR = {"ok": "green", "partial": "yellow", "error": "red", "timeout": "yellow", "unavailable": "grey", "skipped": "grey", "cancelled": "yellow"}
+STATUS_TEXT = {"ok": "ok", "partial": "PARTIAL", "error": "FAILED", "timeout": "TIMEOUT", "unavailable": "n/a", "skipped": "skipped", "cancelled": "cancelled"}
 
 
 def _first_line(text, limit=200):
@@ -94,7 +94,7 @@ def render_terminal(res, show_info=False, color=True):
                f" | {s['confirmed']} confirmed by both engines"
                f" | {s['raw_alerts']} raw alerts -> {s['findings']} findings")
     if res["status"] == "incomplete":
-        out.append(_c("  Incomplete scan: some files were not analysed by every engine. Do not read this as 'clean'.", "yellow", color))
+        out.append(_c("  Incomplete scan: some files were not fully analysed by every engine. Do not read this as 'clean'.", "yellow", color))
     elif res["status"] == "cancelled":
         out.append(_c("  Scan cancelled: results are partial.", "yellow", color))
     for n in res.get("notes", []):
@@ -123,7 +123,7 @@ def render_markdown(res):
            "", "| High | Medium | Low | Info | Confirmed by both |", "|---|---|---|---|---|",
            f"| {bs['high']} | {bs['medium']} | {bs['low']} | {bs['info']} | {s['confirmed']} |", ""]
     if res["status"] != "complete":
-        out += [f"> **{res['status'].capitalize()} scan:** {s['incomplete']} of {s['files']} file(s) were not analysed by every "
+        out += [f"> **{res['status'].capitalize()} scan:** {s['incomplete']} of {s['files']} file(s) were not fully analysed by every "
                 "engine. Missing results are not evidence that the code is safe.", ""]
     out += ["## Coverage", "", "| File | solc | " + " | ".join(n.capitalize() for n in res["engines"]) + " | Findings |",
             "|---|---|" + "---|" * len(res["engines"]) + "---|"]
@@ -190,7 +190,7 @@ th{color:var(--mut);font:600 11.5px var(--f-head);text-transform:uppercase;lette
 td.m{font-family:var(--f-mono);font-size:12px;overflow-wrap:anywhere}table.cov td:first-child{width:34%}table.cov td:nth-child(2){width:13%;white-space:nowrap}
 .pill{display:inline-block;font:600 11px var(--f-mono);padding:2px 8px;border:1px solid currentColor;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .sev-high{color:var(--red)}.sev-medium{color:var(--org)}.sev-low{color:var(--blu)}.sev-info{color:var(--gry)}
-.st-ok{color:var(--grn)}.st-error{color:var(--red)}.st-timeout,.st-cancelled{color:var(--yel)}.st-unavailable,.st-skipped{color:var(--gry)}
+.st-ok{color:var(--grn)}.st-error{color:var(--red)}.st-timeout,.st-partial,.st-cancelled{color:var(--yel)}.st-unavailable,.st-skipped{color:var(--gry)}
 .detail{display:block;color:var(--mut);font:12px var(--f-mono);margin-top:3px;white-space:pre-wrap;word-break:break-word}
 .badge{display:inline-block;font:600 11px var(--f-head);padding:2px 9px;background:var(--neon);color:#000;letter-spacing:.03em}
 .badge.one{background:transparent;color:var(--mut);border:1px solid var(--line)}

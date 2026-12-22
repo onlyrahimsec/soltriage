@@ -80,6 +80,17 @@ class LocalScan(unittest.TestCase):
             engines.mythril_hard_timeout = old
         self.assertEqual(res["files"][0]["engines"]["mythril"]["status"], "timeout")
 
+    def test_mythril_that_used_its_whole_limit_is_partial(self):
+        """Mythril exits normally when its own limit cuts it short, so 'ok' would be a false claim."""
+        with FakeEnv(sleep=1.5):
+            res = scan(Config([os.path.join(EXAMPLES, "SafeVault.sol")], engines=["mythril"], mode="local", offline=True,
+                              mythril_timeout=1))
+        st = res["files"][0]["engines"]["mythril"]
+        self.assertEqual(st["status"], "partial")
+        self.assertIn("--mythril-timeout", st["detail"])
+        self.assertTrue(res["findings"])  # what it did find is kept
+        self.assertEqual(res["status"], "incomplete")
+
     def test_cancel_stops_engines(self):
         cancel = CancelToken()
         out = {}

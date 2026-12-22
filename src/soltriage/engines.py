@@ -2,6 +2,7 @@
 
 Each run ends in one honest status:
   ok           the engine finished and its output was read (it may have found nothing)
+  partial      Mythril used up its execution limit; what it found is kept, but there may be more
   error        the engine ran but failed, usually a compile error; the message is kept
   timeout      the engine was stopped at the time limit; nothing from it is used
   unavailable  the engine is not installed and Docker cannot run it
@@ -22,7 +23,7 @@ LOCAL_BINARIES = {"slither": "slither", "mythril": "myth"}
 SOLC_MOUNT = "/opt/soltriage-solc"
 SRC_MOUNT = "/src"
 OUT_DIR = ".soltriage-out"
-STATUSES = ("ok", "error", "timeout", "unavailable", "skipped", "cancelled")
+STATUSES = ("ok", "partial", "error", "timeout", "unavailable", "skipped", "cancelled")
 
 
 class EngineSetup:
@@ -182,6 +183,11 @@ def run_mythril(setup, ws, rel, version, solc_dir, remaps, exec_timeout, tx_coun
         return EngineRun("mythril", "error", explain_failure(r.stderr + "\n" + r.stdout), r.seconds, command=cmd)
     if not data.get("success", False) or data.get("error"):
         return EngineRun("mythril", "error", explain_failure(str(data.get("error") or "Mythril reported failure")), r.seconds, command=cmd)
+    # Mythril does not say when --execution-timeout cuts the analysis short: it just prints what it has so far.
+    # A run that lasted that long is therefore never reported as finished.
+    if exec_timeout and r.seconds >= exec_timeout:
+        return EngineRun("mythril", "partial", f"used its whole {exec_timeout}s limit, so there may be more to find "
+                         "(raise --mythril-timeout)", r.seconds, parse_mythril(data, rel), command=cmd)
     return EngineRun("mythril", "ok", "", r.seconds, parse_mythril(data, rel), command=cmd)
 
 

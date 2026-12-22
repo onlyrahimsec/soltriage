@@ -25,9 +25,13 @@ soltriage setup --pull
 **Option B: local install**
 
 ```bash
-pip install slither-analyzer
-pip install mythril "setuptools<80"
+pipx install slither-analyzer
+pipx install mythril
+pipx inject --force mythril "setuptools<80"
 ```
+
+Keep them in separate environments, as [pipx](https://pipx.pypa.io) does: Slither 0.11 and Mythril 0.24 need different
+versions of the same library, so one plain `pip install` cannot hold both.
 
 Mythril is hard to install on Windows; use Docker there. You can also mix: Slither local, Mythril in Docker.
 
@@ -55,10 +59,11 @@ While it runs you see each engine finish per file. At the end you get a coverage
 |---|---|
 | **ok** | The engine finished on that file and its output was read. It may have found nothing. |
 | **FAILED** | The engine ran but failed, usually a compile error. The message is shown. |
+| **PARTIAL** | Mythril used its whole time limit. What it found is kept, but there may be more. |
 | **TIMEOUT** | The engine hit the time limit and was stopped. Nothing from it is used. |
 | **n/a** | The engine is not installed and Docker cannot run it. |
 | **confirmed** | Slither and Mythril both reported the same root cause in the same function. |
-| **incomplete** | At least one file was not analysed by every engine. Not the same as "clean". |
+| **incomplete** | At least one file was not fully analysed by every engine. Not the same as "clean". |
 
 Findings are ranked by severity, then by whether both engines agree, then by confidence.
 Each finding shows the code, what every engine said, Mythril's transaction path when it has one, how to fix it, and
@@ -147,5 +152,5 @@ jobs:
 - **"Docker is installed but not running"**: start Docker Desktop and wait until it says it is running.
 - **FAILED with a compile error**: the file does not compile with the chosen compiler. Read the message. If it is an
   import problem, scan the project folder or add `--remap`.
-- **TIMEOUT for Mythril**: raise `--mythril-timeout`, or lower `--mythril-tx` to 1 for a quicker, shallower run.
+- **PARTIAL or TIMEOUT for Mythril**: raise `--mythril-timeout`, or lower `--mythril-tx` to 1 for a quicker, shallower run.
 - **No compiler matches the pragma**: official Linux builds start at 0.4.10. Pin a newer pragma or use `--solc`.

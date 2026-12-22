@@ -147,10 +147,10 @@ def main():
            "from one engine (high, medium and low only). This is why SolTriage ranks confirmed findings first.",
            "- Unmatched findings are not all false positives: the labels cover the vulnerability each contract was collected "
            "for, not every issue in it.", "",
-           "## Engine coverage", "", "| Engine | ok | failed | timeout | other |", "|---|---:|---:|---:|---:|"]
+           "## Engine coverage", "", "| Engine | ok | partial | failed | timeout | other |", "|---|---:|---:|---:|---:|---:|"]
     for e, cnt in eng_status.items():
-        other = sum(v for k, v in cnt.items() if k not in ("ok", "error", "timeout"))
-        md.append(f"| {e.capitalize()} | {cnt.get('ok', 0)} | {cnt.get('error', 0)} | {cnt.get('timeout', 0)} | {other} |")
+        other = sum(v for k, v in cnt.items() if k not in ("ok", "partial", "error", "timeout"))
+        md.append(f"| {e.capitalize()} | {cnt.get('ok', 0)} | {cnt.get('partial', 0)} | {cnt.get('error', 0)} | {cnt.get('timeout', 0)} | {other} |")
     st = settings.get("settings") or {}
 
     def reason(f, e):
@@ -165,8 +165,9 @@ def main():
             return "compile error"
         return d[:80] or status[f][e]
 
-    fails = [(f, e, reason(f, e)) for f in sorted(status) for e in ("slither", "mythril") if status[f].get(e) not in (None, "ok")]
-    md += ["", "Runs that did not finish, reported as such and never as clean:", ""]
+    fails = [(f, e, reason(f, e)) for f in sorted(status) for e in ("slither", "mythril") if status[f].get(e) not in (None, "ok", "partial")]
+    md += ["", "Partial: Mythril used its whole execution limit, so it may have found more with more time. Its findings are counted.",
+           "", "Runs that did not finish, reported as such and never as clean:", ""]
     md += [f"- `{f}`: {e.capitalize()}: {why}" for f, e, why in fails] or ["- none"]
     summary["not_finished"] = [{"file": f, "engine": e, "reason": why} for f, e, why in fails]
     md += ["",

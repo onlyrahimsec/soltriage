@@ -26,10 +26,12 @@ SolTriage 1.0.0 on [SmartBugs Curated](https://github.com/smartbugs/smartbugs-cu
 
 ## Engine coverage
 
-| Engine | ok | failed | timeout | other |
-|---|---:|---:|---:|---:|
-| Slither | 139 | 4 | 0 | 0 |
-| Mythril | 140 | 1 | 2 | 0 |
+| Engine | ok | partial | failed | timeout | other |
+|---|---:|---:|---:|---:|---:|
+| Slither | 139 | 0 | 4 | 0 | 0 |
+| Mythril | 45 | 95 | 1 | 2 | 0 |
+
+Partial: Mythril used its whole execution limit, so it may have found more with more time. Its findings are counted.
 
 Runs that did not finish, reported as such and never as clean:
 

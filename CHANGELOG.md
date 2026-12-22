@@ -19,7 +19,7 @@ An audit of the old version found problems that a security tool cannot have:
 
 - **Two engines, one triaged list.** Slither and Mythril alerts are de-duplicated, alerts with the same root cause in
   the same function are merged, and a finding reported by both engines is marked *confirmed* and ranked first.
-- **Honest coverage.** Every file shows the status of every engine: ok, failed, timeout or unavailable. Any failure
+- **Honest coverage.** Every file shows the status of every engine: ok, partial, failed, timeout or unavailable. Any failure
   makes the scan *incomplete*, in every report format and in the exit code.
 - **Right compiler per file.** The newest official solc release that satisfies the file's pragma (and its local
   imports). Downloads are SHA-256 checked and cached.

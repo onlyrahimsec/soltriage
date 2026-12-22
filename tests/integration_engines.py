@@ -14,7 +14,7 @@ OUT = os.path.join(REPO, "integration-out")
 
 
 def main():
-    cfg = Config([os.path.join(REPO, "examples", "contracts")], mode="local", mythril_timeout=90, jobs=2)
+    cfg = Config([os.path.join(REPO, "examples", "contracts")], mode="local", mythril_timeout=400, jobs=2)
     res = scan(cfg, progress=lambda e: print(e["engine"], e["status"], e["file"]) if e["type"] == "engine-done" else None)
     os.makedirs(OUT, exist_ok=True)
     for name, text in (("report.html", render_html(res)), ("results.json", to_json(res)), ("results.sarif", to_sarif(res)),

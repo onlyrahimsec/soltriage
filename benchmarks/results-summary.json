@@ -115,9 +115,10 @@
       "error": 4
     },
     "mythril": {
-      "ok": 140,
+      "ok": 45,
       "error": 1,
-      "timeout": 2
+      "timeout": 2,
+      "partial": 95
     }
   },
   "settings": {
