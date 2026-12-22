@@ -269,7 +269,7 @@ def render_html(res, title=None):
     elif res["status"] == "cancelled":
         banner = "<div class='banner bad'><b>Cancelled scan.</b> The results below are partial.</div>"
     else:
-        banner = (f"<div class='banner warn'><b>Incomplete scan.</b> {s['incomplete']} of {s['files']} file(s) were not analysed "
+        banner = (f"<div class='banner warn'><b>Incomplete scan.</b> {s['incomplete']} of {s['files']} file(s) were not fully analysed "
                   "by every engine (see Coverage). Missing results are not evidence that the code is safe.</div>")
 
     cov, errs = [], []

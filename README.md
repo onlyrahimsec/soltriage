@@ -45,14 +45,14 @@ an empty result, and an empty result reads as "safe". My own first version of th
 the same root cause in the same function, and put the findings both engines agree on at the top. If an engine fails on
 a file, say so everywhere: in the terminal, in every report and in the exit code.
 
-**Where I stand honestly.** [SmartBugs](https://github.com/smartbugs/smartbugs) already runs 19 analysis tools in a
+**Where I stand honestly.** [SmartBugs](https://github.com/smartbugs/smartbugs) already runs 30 analysis tools in a
 uniform way and is the right choice for research at scale. SolTriage is smaller and aimed at a tester's daily work:
 one command, one ranked list, one report you can hand over. The analysis itself is Slither's and Mythril's; SolTriage's
 own part is compiler selection, triage, honest coverage and reporting.
 
 **About the code.** I am a penetration tester, not a software developer. The idea, the requirements, the safety rules
-and all the testing are mine. The code was written with AI assistance, which is why it has 60 automated tests, a CI job
-that runs the real engines, and a public benchmark.
+and the hands-on testing are mine. The code was written with AI assistance, which is why it has 62 automated tests, a
+CI job that runs the real engines, and a public benchmark.
 
 ## What it does
 
@@ -131,7 +131,7 @@ Full table, method and caveats: [benchmarks/RESULTS.md](benchmarks/RESULTS.md). 
 
 ## What I have tested (and what I have not)
 
-- **Tested:** 61 unit tests on Python 3.9 and 3.12; the real Slither 0.11.6 and Mythril 0.24.8 on the examples and on
+- **Tested:** 62 unit tests on Python 3.9 and 3.12; the real Slither 0.11.6 and Mythril 0.24.8 on the examples and on
   all 143 SmartBugs Curated contracts; Solidity 0.4.x to 0.8.x pragmas; the Docker code path with a stand-in Docker
   CLI (mounts, `--network none`, pulling, killing on timeout); the web UI in Chromium.
 - **Before every release, by hand:** the official Docker images on Docker Desktop.
@@ -140,7 +140,8 @@ Full table, method and caveats: [benchmarks/RESULTS.md](benchmarks/RESULTS.md). 
 
 ## Install and run in 5 minutes
 
-You need **Python 3.9+** and either **Docker Desktop** (recommended) or the engines installed with pip.
+You need **Python 3.9+** and either **Docker Desktop** (recommended) or the engines installed locally
+(see [docs/USAGE.md](docs/USAGE.md#1-install)).
 
 ```bash
 pip install https://github.com/onlyrahimsec/soltriage/archive/refs/heads/main.zip
