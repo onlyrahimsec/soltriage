@@ -13,7 +13,7 @@ _FONTS = [("Poppins", 600, "poppins-latin-600-normal"), ("Poppins", 700, "poppin
 
 BRAND_CSS_VARS = (":root{--bg:#000;--card:#0d0d0d;--card2:#141414;--line:#2c2c2c;--ink:#fff;--ink2:#e0e0e0;--mut:#9a9a9a;"
                   "--neon:#afff00;--red:#ff4d4d;--org:#ff9f1a;--yel:#ffd23f;--grn:#7ee787;--blu:#6fb1ff;--gry:#8b8b8b;"
-                  "--logo:#ff4128;--f-head:'Poppins',system-ui,sans-serif;--f-body:'Space Grotesk',system-ui,'Segoe UI',sans-serif;"
+                  "--logo:#afff00;--f-head:'Poppins',system-ui,sans-serif;--f-body:'Space Grotesk',system-ui,'Segoe UI',sans-serif;"
                   "--f-mono:'Fira Code',ui-monospace,Consolas,monospace}")
 
 REPO_URL = "https://github.com/onlyrahimsec/soltriage"
