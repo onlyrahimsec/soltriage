@@ -1,0 +1,4 @@
+{
+ "slither": "0.11.6",
+ "mythril": "Mythril version v0.24.8"
+}

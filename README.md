@@ -1,365 +1,211 @@
-<div align="center">
+<p align="center">
+  <img src="docs/images/logo.png" alt="Rahimsec logo" width="90">
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=30&pause=1000&color=00FF41&center=true&vCenter=true&width=800&lines=Web3+Smart+Contract+Scanner;Multi-Engine+Security+Auditing+Tool;Slither+%2B+Mythril+%2B+Docker+%2B+PDF+Reports" alt="Typing SVG" />
+<h1 align="center">SolTriage</h1>
+<p align="center"><b>Slither + Mythril, one triaged report.</b><br>
+Runs both engines on your Solidity code with the right compiler for every file, merges what they find,
+ranks what both agree on first, and never calls a file clean when an engine did not finish.</p>
 
-<br/>
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-1.0.0-afff00?labelColor=000">
+  <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-afff00?labelColor=000">
+  <img alt="dependencies" src="https://img.shields.io/badge/dependencies-none-afff00?labelColor=000">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-afff00?labelColor=000">
+  <a href="https://github.com/onlyrahimsec/soltriage/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/onlyrahimsec/soltriage/actions/workflows/tests.yml/badge.svg"></a>
+</p>
 
-```
-███████╗███╗   ███╗ █████╗ ██████╗ ████████╗     ██████╗ ██████╗ ███╗   ██╗████████╗
-██╔════╝████╗ ████║██╔══██╗██╔══██╗╚══██╔══╝    ██╔════╝██╔═══██╗████╗  ██║╚══██╔══╝
-███████╗██╔████╔██║███████║██████╔╝   ██║       ██║     ██║   ██║██╔██╗ ██║   ██║   
-╚════██║██║╚██╔╝██║██╔══██║██╔══██╗   ██║       ██║     ██║   ██║██║╚██╗██║   ██║   
-███████║██║ ╚═╝ ██║██║  ██║██║  ██║   ██║       ╚██████╗╚██████╔╝██║ ╚████║   ██║   
-╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝        ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝   ╚═╝  
-                   ███████╗ ██████╗ █████╗ ███╗   ██╗███╗   ██╗███████╗██████╗      
-                   ██╔════╝██╔════╝██╔══██╗████╗  ██║████╗  ██║██╔════╝██╔══██╗     
-                   ███████╗██║     ███████║██╔██╗ ██║██╔██╗ ██║█████╗  ██████╔╝     
-                   ╚════██║██║     ██╔══██║██║╚██╗██║██║╚██╗██║██╔══╝  ██╔══██╗     
-                   ███████║╚██████╗██║  ██║██║ ╚████║██║ ╚████║███████╗██║  ██║     
-                   ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝   
-```
+<p align="center">
+  <a href="docs/SolTriage_Beginner_Guide.pdf"><b>Beginner's guide (PDF, step by step)</b></a> ·
+  <a href="#install-and-run-in-5-minutes">Install</a> ·
+  <a href="docs/USAGE.md">Full usage</a> ·
+  <a href="benchmarks/RESULTS.md">Benchmark</a> ·
+  <a href="docs/SolTriage_Sample_Report.pdf">Sample report (PDF)</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-<br/>
+<p align="center">
+  <img src="docs/images/report.png" alt="SolTriage report summary for the example contracts" width="80%"><br>
+  <sub>The report for the example contracts: findings ranked by severity, then by whether both engines agree.</sub>
+</p>
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Docker](https://img.shields.io/badge/Docker-Required-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
-[![Slither](https://img.shields.io/badge/Slither-Static%20Analysis-FF6B35?style=for-the-badge&logo=ethereum&logoColor=white)](https://github.com/crytic/slither)
-[![Mythril](https://img.shields.io/badge/Mythril-Symbolic%20Execution-8B00FF?style=for-the-badge&logo=ethereum&logoColor=white)](https://github.com/Consensys/mythril)
-[![Solidity](https://img.shields.io/badge/Solidity-0.8.x-363636?style=for-the-badge&logo=solidity&logoColor=white)](https://soliditylang.org)
-[![License](https://img.shields.io/badge/License-MIT-00C896?style=for-the-badge)](LICENSE)
-[![Maintained](https://img.shields.io/badge/Maintained-Yes-brightgreen?style=for-the-badge)](https://github.com/onlyrahimsec/Web3-Smart-Contract-Scanner)
-
-<br/>
-
-> **⚡ Dual-engine automated security auditing for Ethereum smart contracts.**  
-> **Slither** (Static Analysis) + **Mythril** (Symbolic Execution) — scan files or entire folders with PDF reports and visual analytics.
-
-<br/>
-
-[🚀 Quick Start](#-quick-start) • [🎯 Features](#-features) • [🏗 Architecture](#-technical-architecture) • [📦 Installation](#-installation) • [🖥 Usage](#-usage) • [📸 Screenshots](#-screenshots--proof-of-results) • [🛡 Vulnerabilities Detected](#-vulnerabilities-detected) • [👤 Author](#-author)
+> **Authorized testing only.** Scan code you own or are allowed to test. SolTriage suggests findings; a person confirms them.
 
 ---
 
-</div>
+## Why I built this
 
-## 🎯 Features
+**The problem.** A first automated pass on a smart contract usually means running Slither (fast, static analysis)
+and Mythril (slower, symbolic execution). Each prints its own list in its own format, with duplicates, style notes and
+different severity scales, and the same bug often shows up three times. Worse, when an engine fails, many wrappers show
+an empty result, and an empty result reads as "safe". My own first version of this tool did exactly that: it reported
+**"No Vulnerabilities Detected"** for a contract that did not even compile.
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                        SCANNER CAPABILITY MATRIX                            │
-├───────────────────────────────────────┬─────────────────────────────────────┤
-│  ✅ Slither — Static Analysis          │  ✅ Mythril — Symbolic Execution     │
-│  ✅ Reentrancy Detection               │  ✅ Bulk Folder Scanning             │
-│  ✅ Suicidal / Self-Destruct Risks     │  ✅ Visual Vulnerability Bar Chart   │
-│  ✅ Unchecked Return Values            │  ✅ Professional PDF Report Export   │
-│  ✅ Integer Overflow / Underflow       │  ✅ Access Control Analysis          │
-│  ✅ Low-Level Call Detection           │  ✅ Naming Convention Warnings       │
-│  ✅ Compiler Version Checks            │  ✅ Modern Dark GUI Interface        │
-│  ✅ Isolated Docker Execution          │  ✅ Solidity (.sol) File Support      │
-└───────────────────────────────────────┴─────────────────────────────────────┘
-```
+**The idea.** Compile every file with the compiler its pragma asks for, run both engines, merge alerts that describe
+the same root cause in the same function, and put the findings both engines agree on at the top. If an engine fails on
+a file, say so everywhere: in the terminal, in every report and in the exit code.
 
-- 🔍 **Slither — Static Analysis** — Powered by [Slither](https://github.com/crytic/slither), Trail of Bits' industry-standard framework; blazing fast, zero execution required
-- 🧠 **Mythril — Symbolic Execution** — Powered by [Mythril](https://github.com/Consensys/mythril) by ConsenSys; explores all possible execution paths to catch deep logic bugs Slither may miss
-- 📂 **Bulk Folder Audit** — Recursively scan an entire project folder and audit every `.sol` file in one click
-- 📊 **Visual Statistics** — Live bar chart showing High / Medium / Low vulnerability distribution after every scan
-- 📄 **PDF Report Export** — Export a clean, professional audit report to any location on your system
-- 🐳 **Docker Isolated** — Slither runs in `trailofbits/eth-security-toolbox`; Mythril runs in `mythril/myth` — fully sandboxed
-- 🖥️ **Modern GUI** — Built with `customtkinter` for a clean, distraction-free dark-mode auditing experience
-- ⚡ **Fast Pipeline** — From file selection to full dual-engine audit report in seconds
+**Where I stand honestly.** [SmartBugs](https://github.com/smartbugs/smartbugs) already runs 19 analysis tools in a
+uniform way and is the right choice for research at scale. SolTriage is smaller and aimed at a tester's daily work:
+one command, one ranked list, one report you can hand over. The analysis itself is Slither's and Mythril's; SolTriage's
+own part is compiler selection, triage, honest coverage and reporting.
 
----
+**About the code.** I am a penetration tester, not a software developer. The idea, the requirements, the safety rules
+and all the testing are mine. The code was written with AI assistance, which is why it has 60 automated tests, a CI job
+that runs the real engines, and a public benchmark.
 
-## 🏗 Technical Architecture
+## What it does
 
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                                                                              │
-│    ┌───────────────────┐        ┌──────────────────────────────────────┐    │
-│    │     User GUI      │        │     Docker Container  [Slither]      │    │
-│    │    (gui.py)       │        │   trailofbits/eth-security-toolbox   │    │
-│    │                   │──────▶ │                                      │    │
-│    │  customtkinter    │ stdin  │  ┌──────────┐   ┌────────────────┐  │    │
-│    │                   │        │  │  Slither  │──▶│ Static Detectors│  │    │
-│    │  📄 File Picker   │        │  └──────────┘   └───────┬────────┘  │    │
-│    │  📂 Folder Picker │◀────── │                          │ JSON      │    │
-│    │  📊 Bar Chart     │ stdout └──────────────────────────┼──────────┘    │
-│    │  📥 PDF Export    │                                   │               │
-│    │                   │        ┌──────────────────────────┼──────────┐    │
-│    │   (scanner.py)    │        │     Docker Container  [Mythril]     │    │
-│    │                   │──────▶ │          mythril/myth               │    │
-│    │                   │ stdin  │                                      │    │
-│    │                   │        │  ┌──────────┐   ┌────────────────┐  │    │
-│    │                   │        │  │  Mythril  │──▶│  Symbolic Exec │  │    │
-│    └───────────────────┘◀────── │  └──────────┘   └───────┬────────┘  │    │
-│                          stdout │                          │ JSON      │    │
-│                                 └──────────────────────────────────────┘    │
-│                                                                              │
-│           Python Orchestration Layer  ·  scanner.py  ·  subprocess           │
-└──────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+  A[".sol files or a folder"] --> B["Pick solc per file<br/>from its pragma"]
+  B --> C["Slither<br/>static analysis"]
+  B --> D["Mythril<br/>symbolic execution"]
+  C --> E["Triage<br/>dedupe · merge same root cause · confirm"]
+  D --> E
+  E --> F["Report<br/>terminal · HTML · PDF · JSON · SARIF · Markdown"]
 ```
 
-The scanner is a **Python-based dual-engine orchestration layer** that:
-1. Accepts `.sol` files or entire folders via GUI
-2. Recursively collects all Solidity contracts from the selected path
-3. **Engine 1 — Slither:** Mounts each contract into `trailofbits/eth-security-toolbox`; runs fast static pattern matching
-4. **Engine 2 — Mythril:** Mounts each contract into `mythril/myth`; performs deep symbolic execution to find runtime logic flaws
-5. Merges results, renders a severity bar chart + structured findings list in the GUI
-6. Exports a clean unified PDF audit report to a user-chosen location
+1. **Collect.** Finds the `.sol` files (recursively; skips `node_modules`, `lib`, tests and scripts unless asked).
+2. **Compile right.** Picks the newest official solc release that satisfies each file's pragma and its local imports,
+   downloads it once and checks its SHA-256.
+3. **Run.** Slither and Mythril run on a private copy of the code, locally or in Docker without network access, with
+   hard time limits.
+4. **Triage.** Removes duplicates, merges alerts with the same root cause in the same function, and marks a finding
+   **confirmed** when both engines report it. Ranking: severity, then confirmed, then confidence.
+5. **Report.** Every finding shows the code, what each engine said, Mythril's transaction path (for example
+   `deposit() -> withdraw()`), how to fix it, and links to the Slither and SWC documentation.
 
----
+| Status | Meaning |
+|---|---|
+| `ok` | The engine finished on this file and its output was read. It may have found nothing. |
+| `FAILED` | The engine ran but failed, usually a compile error. The compiler message is shown. |
+| `TIMEOUT` | The engine hit its time limit and was stopped. Nothing from it is used. |
+| `n/a` | The engine is not installed and Docker cannot run it. |
+| **incomplete** | At least one file was not analysed by every engine. Not the same as clean. |
 
-## 📦 Installation
+<p align="center">
+  <img src="docs/images/finding.png" alt="One finding confirmed by both engines" width="80%"><br>
+  <sub>One finding, two engines: Slither's <code>suicidal</code> and Mythril's SWC-106 merged into one confirmed finding.</sub>
+</p>
 
-### Prerequisites
+## Benchmark
 
-| Tool | Version | Check Command |
-|------|---------|---------------|
-| Python | 3.10+ | `python --version` |
-| Docker Desktop | 20.10+ | `docker --version` |
-| Git | Any | `git --version` |
+On [SmartBugs Curated](https://github.com/smartbugs/smartbugs-curated) (143 labelled vulnerable contracts),
+with a 60-second Mythril budget per file:
 
-> ⚠️ Make sure **Docker Desktop is running** before launching the scanner.
+| | Slither | Mythril | SolTriage (both, merged) | Confirmed by both |
+|---|---:|---:|---:|---:|
+| Labelled vulnerabilities caught (of 207) | 113 (55%) | 91 (44%) | **132 (64%)** | 76 (37%) |
 
----
+2637 raw engine alerts became 1961 findings. **Findings confirmed by both engines pointed at a labelled vulnerability 69% of the time (74 of 107), against 8% (51 of 641) for single-engine findings**, which is why confirmed findings are ranked first.
 
-### Step 1 — Clone the Repository
+Full table, method and caveats: [benchmarks/RESULTS.md](benchmarks/RESULTS.md). Reproduce it with
+`bash benchmarks/run_smartbugs.sh`.
+
+## Challenges I faced, and how I overcame them
+
+1. **Engines fail quietly.** On a compile error Slither writes no JSON at all, and with `--json -` it prints nothing
+   either. So SolTriage writes Slither's JSON to a file, reads the compiler message from stderr, and treats missing
+   output as a failure, never as "no findings".
+2. **The right compiler for each file.** Pragmas like `^0.4.24`, `>=0.6.0 <0.8.0` or `0.8.30` need different compilers.
+   SolTriage resolves the range itself, downloads official builds with a SHA-256 check, and keeps them in the same
+   layout Mythril's compiler library uses, so both engines compile with the same binary.
+3. **The engines disagree on where a bug is.** Slither points at whole functions, Mythril at one line, and Mythril
+   sometimes points into compiler-generated code (`#utility.yul`). A small source index maps every line to its
+   function, so alerts about the same root cause in the same function land in one finding.
+4. **Timeouts that leave containers running.** Killing `docker run` does not stop the container. Every container gets a
+   unique name and is killed by name on timeout or Ctrl+C. A stand-in Docker CLI in the tests checks exactly that.
+5. **Testing without the engines.** Unit tests replay real Slither and Mythril outputs recorded on the examples; a
+   separate CI job installs the real engines and scans the examples end to end.
+
+## Who it is for
+
+- **Pentesters and bug hunters** starting on Web3 targets who want a fast, honest first pass.
+- **Auditors** who want one ranked list instead of two raw outputs, and a report they can hand over.
+- **CTF players** working through Ethernaut-style or Damn Vulnerable DeFi-style challenges.
+- **Developers** who want SARIF results in GitHub code scanning.
+
+## What I have tested (and what I have not)
+
+- **Tested:** 61 unit tests on Python 3.9 and 3.12; the real Slither 0.11.6 and Mythril 0.24.8 on the examples and on
+  all 143 SmartBugs Curated contracts; Solidity 0.4.x to 0.8.x pragmas; the Docker code path with a stand-in Docker
+  CLI (mounts, `--network none`, pulling, killing on timeout); the web UI in Chromium.
+- **Before every release, by hand:** the official Docker images on Docker Desktop.
+- **Not covered yet:** full Foundry/Hardhat builds (files are compiled one by one with remappings), Vyper, Solidity
+  older than 0.4.10 (no official Linux builds), and Mythril runs deeper than 3 transactions.
+
+## Install and run in 5 minutes
+
+You need **Python 3.9+** and either **Docker Desktop** (recommended) or the engines installed with pip.
 
 ```bash
-git clone https://github.com/onlyrahimsec/Web3-Smart-Contract-Scanner.git
-cd Web3-Smart-Contract-Scanner
+pip install https://github.com/onlyrahimsec/soltriage/archive/refs/heads/main.zip
+soltriage setup --pull          # one time: downloads the Slither and Mythril Docker images
+soltriage engines               # shows what is ready
 ```
 
-### Step 2 — Install Python Dependencies
+> **Windows:** if PowerShell says `soltriage` is not recognized, pip installed it in a folder that is not on PATH (pip prints a WARNING with that folder). Use `python -m soltriage ...` instead; it works the same everywhere.
+
+Scan the examples that come with the repository:
 
 ```bash
-pip install customtkinter matplotlib reportlab
+git clone https://github.com/onlyrahimsec/soltriage && cd soltriage
+soltriage scan examples/contracts -o reports/
 ```
 
-### Step 3 — Pull the Security Toolbox Images
+You get the live progress, a coverage table, the ranked findings, and `reports/report.html`, `results.json`,
+`results.sarif` and `report.md`. Add `--pdf report.pdf` for a PDF (needs Chrome or Edge).
+
+<p align="center">
+  <img src="docs/images/terminal.png" alt="SolTriage terminal output for the example contracts" width="85%"><br>
+  <sub>A real run on the examples. <code>BrokenVault.sol</code> does not compile, so the scan says <b>incomplete</b> instead of clean.</sub>
+</p>
+
+Prefer a browser? Run `soltriage ui` and upload files or a folder.
+
+<p align="center">
+  <img src="docs/images/ui.png" alt="SolTriage web UI after a scan" width="80%"><br>
+  <sub>The local web UI (127.0.0.1 only): pick files or a folder, watch each engine finish, read the report.</sub>
+</p>
+
+More options, exit codes, compilers, remappings and a GitHub code scanning workflow: [docs/USAGE.md](docs/USAGE.md).
+
+## Safety by design
+
+- No shell: engines and Docker get argument lists, so file names cannot inject commands.
+- Engines only see a private copy of your `.sol` files, deleted after the scan.
+- Docker engines run with `--network none`; the compiler folder is mounted read-only.
+- Compiler downloads are checked against the official SHA-256 before use.
+- Every run has a hard time limit; containers are killed by name.
+- The web UI listens on 127.0.0.1 only, needs a random token, checks Host and Origin, and uses a strict CSP.
+
+Details in [SECURITY.md](SECURITY.md).
+
+## Limits and roadmap
+
+- It suggests, a person decides. These engines miss business-logic, economic, oracle-manipulation and access-design
+  flaws, and they report false positives.
+- Files are compiled one by one. Projects that need a full framework build are scanned file by file with remappings.
+- Mythril is slow by nature; a bigger time budget finds more.
+- **Next:** Foundry/Hardhat build mode, baseline files to show only new findings between runs, a Bengali guide.
+
+## Contributing
+
+Run it on other contracts and tell me what it caught or missed, report confusing messages, or add a detector mapping.
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a problem in SolTriage itself, see [SECURITY.md](SECURITY.md).
 
 ```bash
-# Slither engine (Trail of Bits)
-docker pull trailofbits/eth-security-toolbox
-
-# Mythril engine (ConsenSys)
-docker pull mythril/myth
+python -m unittest discover -s tests
 ```
 
-> 💡 These images bundle all required Solidity compilers and analysis tools. Pull once, audit forever.
+## Author
 
-### Step 4 — Launch the Scanner
+**Md Rahim Rahman (Rahimsec)**, penetration tester, Bangladesh.
+GitHub: [@onlyrahimsec](https://github.com/onlyrahimsec) · Portfolio: [onlyrahimsec.github.io](https://onlyrahimsec.github.io) ·
+Built during the 90-day Career Crackerz challenge. Also by me: [NoiseDiff](https://github.com/onlyrahimsec/noisediff).
 
-```bash
-python gui.py
-```
+## License
 
----
-
-## 🚀 Quick Start
-
-```bash
-# 5 commands. That's it.
-git clone https://github.com/onlyrahimsec/Web3-Smart-Contract-Scanner.git
-cd Web3-Smart-Contract-Scanner
-pip install customtkinter matplotlib reportlab
-docker pull trailofbits/eth-security-toolbox
-docker pull mythril/myth
-python gui.py
-```
-
----
-
-## 🖥 Usage
-
-Once the GUI launches:
-
-```
- ┌──────────────────────────────────────────────────────────────┐
- │         🛡️  Web3 Smart Contract Scanner                      │
- │──────────────────────────────────────────────────────────────│
- │                                                              │
- │   [ 📄  Select File ]       [ 📂  Select Folder ]           │
- │                                                              │
- │   Selected: C:/Users/.../sol/                                │
- │                                                              │
- │   ──────────────── Vulnerability Distribution ────────────  │
- │   █████ High (5)    ██ Medium (1)    ████████ Low/Info (9)  │
- │                                                              │
- │              [ 🚀  Run Bulk Audit ]                          │
- │              [ 📥  Export PDF Report ]                       │
- │                                                              │
- │  🔍 Found 4 files. Starting audit...                        │
- │  🛠️ Auditing: combined_test.sol...                          │
- │  ✅ Audit Complete!                                          │
- │  ════════════════════════════════════════════                │
- │  📍 combined_test.sol: [High] reentrancy-eth                 │
- │     Fix: Use ReentrancyGuard.                                │
- │  📍 combined_test.sol: [High] suicidal                       │
- │     Fix: Add onlyOwner checks.                               │
- └──────────────────────────────────────────────────────────────┘
-```
-
-**Step-by-step workflow:**
-
-1. **Select Target** — Click `📄 Select File` for a single `.sol` file, or `📂 Select Folder` to scan an entire project directory
-2. **Run Audit** — Click `🚀 Run Bulk Audit` — Docker starts automatically and scans all found contracts
-3. **Analyze Results** — View the live bar chart and detailed findings list with severity tags and fix suggestions
-4. **Export Report** — Click `📥 Export PDF Report`, choose a save location, and get your professional audit document ✅
-
----
-
-## 📸 Screenshots & Proof of Results
-
-### 🖥️ Main GUI — Live Bulk Scan Result
-
-> *Scanned 4 Solidity files — 29 total issues detected across High / Medium / Low / Informational categories*
-
-![Web3 Smart Contract Scanner - Main UI](assets/screenshot_ui.png)
-
----
-
-### 📄 Exported PDF Audit Report
-
-> *Professional report generated from the same scan session — ready to share with clients or teams*
-
-```
-Web3 Smart Contract Scanner - Report
-Total Issues Found: 29
-──────────────────────────────────────────────────────────────
-[HIGH]          reentrancy-eth       →  combined_test.sol
-[HIGH]          suicidal             →  combined_test.sol
-[MEDIUM]        unchecked-send       →  combined_test.sol
-[LOW]           missing-zero-check   →  combined_test.sol
-[INFORMATIONAL] solc-version         →  combined_test.sol
-[INFORMATIONAL] low-level-calls      →  combined_test.sol
-[INFORMATIONAL] naming-convention    →  combined_test.sol
-[HIGH]          reentrancy-eth       →  test.sol
-[INFORMATIONAL] solc-version         →  test.sol
-[INFORMATIONAL] low-level-calls      →  test.sol
-[HIGH]          reentrancy-eth       →  test2.sol
-[HIGH]          suicidal             →  test2.sol
-[INFORMATIONAL] solc-version         →  test2.sol
-[INFORMATIONAL] low-level-calls      →  test2.sol
-──────────────────────────────────────────────────────────────
-```
-
-![PDF Audit Report Preview](assets/report_preview.png)
-
----
-
-## 🛡 Vulnerabilities Detected
-
-| Severity | Vulnerability Type | Impact | Fix |
-|----------|--------------------|--------|-----|
-| 🔴 **HIGH** | `reentrancy-eth` | Funds can be drained repeatedly via re-entry | Use `ReentrancyGuard` |
-| 🔴 **HIGH** | `suicidal` | Anyone can destroy the contract | Add `onlyOwner` checks |
-| 🟠 **MEDIUM** | `unchecked-send` | Failed transfers go undetected | Strictly check return values |
-| 🟡 **LOW** | `missing-zero-check` | Zero-address assignments cause silent bugs | Validate all address inputs |
-| 🔵 **INFO** | `solc-version` | Outdated compiler may have known bugs | Use `^0.8.0` or later |
-| 🔵 **INFO** | `low-level-calls` | Risky use of `.call()` / `.send()` | Prefer `transfer()` or checks-effects-interactions |
-| 🔵 **INFO** | `naming-convention` | Non-standard variable/function naming | Follow Solidity style guide |
-
----
-
-## 📁 Project Structure
-
-```
-Web3-Smart-Contract-Scanner/
-│
-├── 📄 gui.py                  # Main GUI — customtkinter app + chart + PDF export
-├── 📄 scanner.py              # Docker orchestration + Slither & Mythril JSON parsers
-├── 📄 README.md               # You are here
-├── 📄 LICENSE                 # MIT License
-│
-├── 📂 assets/                 # Screenshots and images for README
-│   ├── screenshot_ui.png      # Main GUI screenshot
-│   └── report_preview.png     # PDF report screenshot
-│
-├── 📂 contracts/              # Sample vulnerable contracts for testing
-│   ├── combined_test.sol      # Multi-vulnerability demo contract
-|   ├── test3.sol              # Integer Overflow
-│   ├── test.sol               # Reentrancy demo
-│   ├── test2.sol              # Suicidal + reentrancy demo
-|   ├── zero.sol               # Secure Vault ( Zero Error )
-│
-└── 📂 reports/                # Exported PDF audit reports (generated at runtime)
-    └── WEB3_AUDIT_REPORT.pdf
-```
-
----
-
-## ⚙️ Configuration
-
-| Option | Default | Description |
-|--------|---------|-------------|
-| Engine 1 | `Slither` | Static analysis — fast pattern-based detection |
-| Engine 2 | `Mythril` | Symbolic execution — deep runtime logic analysis |
-| Docker Image (Slither) | `trailofbits/eth-security-toolbox` | Slither container |
-| Docker Image (Mythril) | `mythril/myth` | Mythril container |
-| Output Format | Plain Text + JSON → PDF | Report format |
-| Slither Timeout | `120s` | Max duration per contract |
-| Mythril Timeout | `60s` (execution-timeout) | Max symbolic execution time |
-| File Types | `.sol` | Supported contract languages |
-
----
-
-
-
-## 🤝 Contributing
-
-Contributions are welcome!
-
-```
-Fork → Branch → Commit → Pull Request
-```
-
-1. **Fork** the repository
-2. Create your feature branch: `git checkout -b feature/my-new-detector`
-3. Commit your changes: `git commit -m "feat: add detector for X"`
-4. Push to branch: `git push origin feature/my-new-detector`
-5. Open a **Pull Request**
-
-Please open an **Issue** first for major changes to discuss the approach.
-
----
-
-## ⚠️ Disclaimer
-
-> This tool is intended **exclusively for educational and ethical security research purposes.**  
-> Only audit contracts you own or have explicit written permission to test.  
-> The author assumes no liability for misuse of this software.
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for full details.
-
----
-
-<div align="center">
-
-## 👤 Author
-
-**Md Rahim Rahman**  
-*Certified Cybersecurity Technician (CCT) | Certified Ethical Hacker (CEH)*
-
-[![GitHub](https://img.shields.io/badge/GitHub-onlyrahimsec-181717?style=for-the-badge&logo=github)](https://github.com/onlyrahimsec)
-[![Website](https://img.shields.io/badge/Website-rahimsec.com-00C896?style=for-the-badge&logo=google-chrome&logoColor=white)](https://rahimsec.com)
-
-<br/>
-
-*Built with ❤️ for the Web3 security community*
-
-<br/>
-
----
-
-⭐ **If this tool helped you secure a smart contract, please star the repo!** ⭐
-
-```
-
-```
-
-</div>
+MIT. Slither (AGPL-3.0) and Mythril (MIT) are separate programs that SolTriage runs; they are not included.
+The embedded fonts (Poppins, Space Grotesk, Fira Code) are under the SIL Open Font License.

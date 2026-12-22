@@ -1,0 +1,188 @@
+{
+  "soltriage": "1.0.0",
+  "dataset": "smartbugs-curated",
+  "files": 143,
+  "labelled_vulnerabilities": 207,
+  "caught": {
+    "slither": 113,
+    "mythril": 91,
+    "soltriage_union": 132,
+    "confirmed_by_both": 76
+  },
+  "per_category": [
+    {
+      "category": "access_control",
+      "labelled": 21,
+      "slither": 7,
+      "mythril": 8,
+      "soltriage": 9,
+      "confirmed": 7
+    },
+    {
+      "category": "arithmetic",
+      "labelled": 23,
+      "slither": 0,
+      "mythril": 15,
+      "soltriage": 15,
+      "confirmed": 0
+    },
+    {
+      "category": "bad_randomness",
+      "labelled": 31,
+      "slither": 2,
+      "mythril": 0,
+      "soltriage": 2,
+      "confirmed": 0
+    },
+    {
+      "category": "denial_of_service",
+      "labelled": 7,
+      "slither": 1,
+      "mythril": 1,
+      "soltriage": 1,
+      "confirmed": 1
+    },
+    {
+      "category": "front_running",
+      "labelled": 7,
+      "slither": 0,
+      "mythril": 1,
+      "soltriage": 1,
+      "confirmed": 0
+    },
+    {
+      "category": "reentrancy",
+      "labelled": 32,
+      "slither": 30,
+      "mythril": 20,
+      "soltriage": 31,
+      "confirmed": 20
+    },
+    {
+      "category": "short_addresses",
+      "labelled": 1,
+      "slither": 0,
+      "mythril": 0,
+      "soltriage": 0,
+      "confirmed": 0
+    },
+    {
+      "category": "time_manipulation",
+      "labelled": 7,
+      "slither": 3,
+      "mythril": 2,
+      "soltriage": 3,
+      "confirmed": 2
+    },
+    {
+      "category": "unchecked_low_level_calls",
+      "labelled": 75,
+      "slither": 67,
+      "mythril": 44,
+      "soltriage": 67,
+      "confirmed": 46
+    },
+    {
+      "category": "other",
+      "labelled": 3,
+      "slither": 3,
+      "mythril": 0,
+      "soltriage": 3,
+      "confirmed": 0
+    }
+  ],
+  "raw_alerts": 2637,
+  "findings": 1961,
+  "findings_by_severity": {
+    "high": 219,
+    "medium": 222,
+    "low": 307,
+    "info": 1213
+  },
+  "label_match_rate": {
+    "confirmed": [
+      74,
+      107
+    ],
+    "single_engine": [
+      51,
+      641
+    ]
+  },
+  "engine_status": {
+    "slither": {
+      "ok": 139,
+      "error": 4
+    },
+    "mythril": {
+      "ok": 140,
+      "error": 1,
+      "timeout": 2
+    }
+  },
+  "settings": {
+    "engines": [
+      "slither",
+      "mythril"
+    ],
+    "mode": "auto",
+    "solc": null,
+    "remaps": [],
+    "mythril_timeout": 60,
+    "mythril_tx": 2,
+    "slither_timeout": 600,
+    "jobs": 2,
+    "include_tests": false,
+    "include_deps": false,
+    "offline": false
+  },
+  "engines": {
+    "slither": {
+      "runner": "local",
+      "version": "0.11.6",
+      "image": null
+    },
+    "mythril": {
+      "runner": "local",
+      "version": "0.24.8",
+      "image": null
+    }
+  },
+  "not_finished": [
+    {
+      "file": "dataset/access_control/parity_wallet_bug_1.sol",
+      "engine": "slither",
+      "reason": "no official compiler build matches its pragma"
+    },
+    {
+      "file": "dataset/access_control/parity_wallet_bug_1.sol",
+      "engine": "mythril",
+      "reason": "no official compiler build matches its pragma"
+    },
+    {
+      "file": "dataset/reentrancy/reentrancy_bonus.sol",
+      "engine": "slither",
+      "reason": "the engine crashed on it (internal engine error)"
+    },
+    {
+      "file": "dataset/reentrancy/reentrancy_cross_function.sol",
+      "engine": "slither",
+      "reason": "the engine crashed on it (internal engine error)"
+    },
+    {
+      "file": "dataset/reentrancy/spank_chain_payment.sol",
+      "engine": "mythril",
+      "reason": "hit the hard time limit"
+    },
+    {
+      "file": "dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol",
+      "engine": "mythril",
+      "reason": "hit the hard time limit"
+    },
+    {
+      "file": "dataset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol",
+      "engine": "slither",
+      "reason": "the engine crashed on it (internal engine error)"
+    }
+  ]
+}

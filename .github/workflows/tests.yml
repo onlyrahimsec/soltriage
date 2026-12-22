@@ -1,0 +1,45 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    name: unit tests (no engines needed)
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run the tests
+        run: python -m unittest discover -s tests -v
+
+  engines:
+    name: real Slither + Mythril on the examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SolTriage and the engines
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install . slither-analyzer mythril "setuptools<80"
+      - name: Download compilers (SHA-256 checked)
+        run: soltriage setup --for local --solc 0.8.39,0.8.30,0.5.17
+      - name: Scan the examples with both engines
+        run: python tests/integration_engines.py
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soltriage-example-reports
+          path: integration-out/
